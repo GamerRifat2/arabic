@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arabic for Travel Agents</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .arabic-text {
+            font-family: 'Tajawal', sans-serif;
+            direction: rtl;
+        }
+        .fade-in {
+            animation: fadeIn 0.3s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Custom Scrollbar for the full list */
+        .custom-scroll::-webkit-scrollbar {
+            width: 8px;
+        }
+        .custom-scroll::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        .custom-scroll::-webkit-scrollbar-thumb {
+            background: #10b981;
+            border-radius: 4px;
+        }
+
+        /* PRINT STYLES */
+        @media print {
+            @page { margin: 1cm; }
+            body { 
+                background: white !important; 
+                color: black !important; 
+                -webkit-print-color-adjust: exact; 
+                print-color-adjust: exact;
+            }
+            /* Hide UI elements */
+            .no-print, header, nav, footer, #intro-message, .translator-bar, button, .toggle-btn { 
+                display: none !important; 
+            }
+            
+            main { padding: 0 !important; margin: 0 !important; width: 100% !important; max-width: none !important; }
+            
+            /* Layout adjustments */
+            .section-content { display: block !important; } 
+            .section-content.hidden { display: none !important; }
+
+            /* Card styling for print */
+            .bg-white { 
+                border: 1px solid #ccc; 
+                box-shadow: none !important; 
+                page-break-inside: avoid;
+                break-inside: avoid;
+                margin-bottom: 10px;
+            }
+            
+            /* Grid adjustments */
+            .grid { display: grid; grid-template-columns: repeat(3, 1fr) !important; gap: 10px; }
+            #grid-all-100 { grid-template-columns: repeat(4, 1fr) !important; }
+
+            /* Text colors */
+            .text-emerald-600, .text-emerald-700, .text-emerald-800, .text-blue-800, .text-orange-800, .text-purple-800 { 
+                color: #000 !important; 
+                font-weight: bold; 
+            }
+            .text-slate-500, .text-slate-600 { color: #444 !important; }
+            
+            /* Headers */
+            h2 { border-bottom: 2px solid #000; padding-bottom: 5px; margin-bottom: 20px; color: black !important; }
+            
+            /* Lists */
+            .divide-y > * { border-bottom: 1px solid #eee; }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 min-h-screen flex flex-col">
+
+    <!-- Header -->
+    <header class="bg-emerald-700 text-white shadow-lg sticky top-0 z-50 no-print">
+        <div class="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="flex items-center gap-2">
+                <i data-lucide="globe-2" class="w-8 h-8"></i>
+                <div>
+                    <h1 class="text-xl font-bold">Arabic Learning Hub</h1>
+                    <p class="text-emerald-200 text-xs">For Travel Professionals</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-4">
+                <button onclick="window.print()" class="flex items-center gap-2 bg-emerald-800 hover:bg-emerald-900 px-3 py-2 rounded-lg transition text-sm font-medium border border-emerald-600 shadow-sm" title="Print Current Page">
+                    <i data-lucide="printer" class="w-4 h-4"></i>
+                    <span class="hidden sm:inline">Print</span>
+                </button>
+                <div class="hidden md:block text-sm opacity-80 border-l border-emerald-600 pl-4 ml-2">
+                    Click <i data-lucide="volume-2" class="w-4 h-4 inline"></i> to listen
+                </div>
+            </div>
+        </div>
+        
+        <!-- Navigation Tabs -->
+        <nav class="bg-emerald-800 text-white no-print">
+            <div class="max-w-7xl mx-auto px-4 flex overflow-x-auto">
+                <button onclick="switchTab('numbers')" id="tab-numbers" class="px-6 py-3 border-b-4 border-white font-medium hover:bg-emerald-700 transition-colors whitespace-nowrap active-tab">Numbers</button>
+                <button onclick="switchTab('days')" id="tab-days" class="px-6 py-3 border-b-4 border-transparent font-medium hover:bg-emerald-700 transition-colors whitespace-nowrap">Days & Time</button>
+                <button onclick="switchTab('travel')" id="tab-travel" class="px-6 py-3 border-b-4 border-transparent font-medium hover:bg-emerald-700 transition-colors whitespace-nowrap">Travel Agency</button>
+                <button onclick="switchTab('greetings')" id="tab-greetings" class="px-6 py-3 border-b-4 border-transparent font-medium hover:bg-emerald-700 transition-colors whitespace-nowrap">Basic Greetings</button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow container mx-auto px-4 py-8">
+        
+        <!-- Intro (Hidden on Print) -->
+        <div id="intro-message" class="bg-white p-4 rounded-lg shadow mb-6 border-l-4 border-emerald-500 no-print">
+            <h3 class="font-bold text-lg text-slate-800">Welcome!</h3>
+            <p class="text-slate-600">This tool helps you learn essential Arabic for the travel industry. Use the tabs above to navigate topics. Click the speaker icon to hear the pronunciation (requires sound).</p>
+        </div>
+
+        <!-- Section: Numbers -->
+        <div id="content-numbers" class="section-content fade-in">
+            <h2 class="text-2xl font-bold text-slate-800 mb-6 flex items-center gap-2">
+                <i data-lucide="hash" class="text-emerald-600"></i> Numbers (Al-Arqam)
+            </h2>
+
+            <!-- NUMBER TRANSLATOR BAR (Hidden on Print) -->
+            <div class="bg-emerald-100 p-6 rounded-xl shadow-sm mb-8 border border-emerald-200 translator-bar no-print">
+                <h3 class="text-emerald-800 font-bold mb-3 flex items-center gap-2">
+                    <i data-lucide="languages" class="w-5 h-5"></i> Number Translator
+                </h3>
+                <div class="flex flex-col md:flex-row gap-4 items-center">
+                    <input type="number" id="num-input" min="0" placeholder="Enter any number (e.g. 1234)" 
+                        class="w-full md:w-64 p-3 rounded-lg border border-emerald-300 focus:outline-none focus:ring-2 focus:ring-emerald-500 text-lg">
+                    <button onclick="translateInput()" class="w-full md:w-auto bg-emerald-600 text-white px-8 py-3 rounded-lg font-bold hover:bg-emerald-700 transition shadow-md flex items-center justify-center gap-2">
+                        Translate <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </button>
+                </div>
+                
+                <!-- Translation Result -->
+                <div id="translation-result" class="hidden mt-6 bg-white p-6 rounded-lg border-l-4 border-emerald-500 shadow-md animate-fade-in">
+                    <div class="flex flex-col gap-4">
+                        <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+                            <div class="text-center md:text-left">
+                                <div class="text-slate-500 text-sm uppercase tracking-wide">Number</div>
+                                <div class="text-4xl font-bold text-slate-800" id="res-en">--</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-slate-500 text-sm uppercase tracking-wide">Arabic Numeral</div>
+                                <div class="text-5xl font-bold text-emerald-600 arabic-text" id="res-ar-num">--</div>
+                            </div>
+                            <button id="res-speak-btn" class="bg-emerald-50 text-emerald-700 p-4 rounded-full hover:bg-emerald-100 transition shadow-sm">
+                                <i data-lucide="volume-2" class="w-8 h-8"></i>
+                            </button>
+                        </div>
+                        
+                        <div class="border-t pt-4 text-center md:text-right">
+                             <div class="text-slate-500 text-sm uppercase tracking-wide mb-1">Pronunciation (Phonetic)</div>
+                             <div class="text-xl font-medium text-emerald-700 italic mb-2" id="res-text">--</div>
+                             
+                             <div class="text-slate-500 text-sm uppercase tracking-wide mb-1">Arabic Script</div>
+                             <div class="text-3xl font-bold text-emerald-800 arabic-text" id="res-ar-word">--</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Quick Reference (Static) -->
+            <div id="quick-ref-numbers">
+                <div class="flex justify-between items-end mb-4 no-print">
+                    <h3 class="text-lg font-semibold text-slate-700">Quick Reference Groups</h3>
+                    <button onclick="toggleFullList()" class="text-emerald-600 font-bold hover:underline flex items-center gap-1 toggle-btn">
+                        Show All 1-100 Numbers <i data-lucide="chevron-down" class="w-4 h-4"></i>
+                    </button>
+                </div>
+                <div class="space-y-8">
+                    <!-- 1-10 -->
+                    <div>
+                        <h4 class="text-sm font-semibold text-emerald-700 mb-3 bg-emerald-50 px-2 py-1 rounded inline-block">Units (1-10)</h4>
+                        <div class="grid grid-cols-2 md:grid-cols-5 gap-3" id="grid-1-10"></div>
+                    </div>
+                    <!-- Tens -->
+                    <div>
+                        <h4 class="text-sm font-semibold text-emerald-700 mb-3 bg-emerald-50 px-2 py-1 rounded inline-block">The Tens (10-100)</h4>
+                        <div class="grid grid-cols-2 md:grid-cols-5 gap-3" id="grid-tens"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Full 1-100 List (Hidden by default) -->
+            <div id="full-list-container" class="hidden mt-8">
+                <div class="flex justify-between items-center mb-4 no-print">
+                    <h3 class="text-xl font-bold text-slate-800">Full List (1-100)</h3>
+                    <button onclick="toggleFullList()" class="text-slate-500 hover:text-slate-700 flex items-center gap-1 toggle-btn">
+                        Close <i data-lucide="x" class="w-4 h-4"></i>
+                    </button>
+                </div>
+                <div class="bg-white rounded-xl shadow-inner p-4 h-96 overflow-y-auto custom-scroll border border-slate-200">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4" id="grid-all-100">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section: Days & Time -->
+        <div id="content-days" class="section-content hidden fade-in">
+            <h2 class="text-2xl font-bold text-slate-800 mb-6 flex items-center gap-2">
+                <i data-lucide="calendar-days" class="text-emerald-600"></i> Days & Time
+            </h2>
+            
+            <!-- TIME TRANSLATOR BAR (Hidden on Print) -->
+            <div class="bg-blue-50 p-6 rounded-xl shadow-sm mb-8 border border-blue-200 translator-bar no-print">
+                <h3 class="text-blue-800 font-bold mb-3 flex items-center gap-2">
+                    <i data-lucide="clock" class="w-5 h-5"></i> Time Translator
+                </h3>
+                <div class="flex flex-col md:flex-row gap-4 items-center">
+                    <input type="time" id="time-input" 
+                        class="w-full md:w-64 p-3 rounded-lg border border-blue-300 focus:outline-none focus:ring-2 focus:ring-blue-500 text-lg cursor-pointer">
+                    <button onclick="translateTime()" class="w-full md:w-auto bg-blue-600 text-white px-8 py-3 rounded-lg font-bold hover:bg-blue-700 transition shadow-md flex items-center justify-center gap-2">
+                        Translate Time <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </button>
+                </div>
+                
+                <!-- Time Translation Result -->
+                <div id="time-result" class="hidden mt-6 bg-white p-6 rounded-lg border-l-4 border-blue-500 shadow-md animate-fade-in">
+                    <div class="flex flex-col gap-4">
+                        <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+                            <div class="text-center md:text-left">
+                                <div class="text-slate-500 text-sm uppercase tracking-wide">English Time</div>
+                                <div class="text-4xl font-bold text-slate-800" id="res-time-en">--</div>
+                            </div>
+                            <button id="res-time-speak-btn" class="bg-blue-50 text-blue-700 p-4 rounded-full hover:bg-blue-100 transition shadow-sm">
+                                <i data-lucide="volume-2" class="w-8 h-8"></i>
+                            </button>
+                        </div>
+                        
+                        <div class="border-t pt-4 text-center md:text-right">
+                             <div class="text-slate-500 text-sm uppercase tracking-wide mb-1">Pronunciation</div>
+                             <div class="text-xl font-medium text-blue-700 italic mb-2" id="res-time-text">--</div>
+                             
+                             <div class="text-slate-500 text-sm uppercase tracking-wide mb-1">Arabic Text</div>
+                             <div class="text-3xl font-bold text-blue-800 arabic-text" id="res-time-ar">--</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="bg-white rounded-xl shadow-md overflow-hidden">
+                    <div class="bg-emerald-600 text-white p-4 font-bold">Days of the Week</div>
+                    <div class="divide-y divide-slate-100" id="list-days"></div>
+                </div>
+                <div class="bg-white rounded-xl shadow-md overflow-hidden">
+                    <div class="bg-emerald-600 text-white p-4 font-bold">Time Vocabulary</div>
+                    <div class="divide-y divide-slate-100" id="list-time"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section: Travel Agency -->
+        <div id="content-travel" class="section-content hidden fade-in">
+            <h2 class="text-2xl font-bold text-slate-800 mb-6 flex items-center gap-2">
+                <i data-lucide="plane" class="text-emerald-600"></i> Travel Agency Phrases
+            </h2>
+            
+            <div class="grid md:grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- Booking -->
+                <div class="bg-white rounded-xl shadow-md p-6 border-t-4 border-emerald-500">
+                    <h3 class="text-xl font-bold mb-4 text-emerald-800">Booking & Tickets</h3>
+                    <div class="space-y-3" id="travel-booking"></div>
+                </div>
+
+                <!-- Documents -->
+                <div class="bg-white rounded-xl shadow-md p-6 border-t-4 border-blue-500">
+                    <h3 class="text-xl font-bold mb-4 text-blue-800">Documents & ID</h3>
+                    <div class="space-y-3" id="travel-docs"></div>
+                </div>
+
+                <!-- Transport (NEW) -->
+                <div class="bg-white rounded-xl shadow-md p-6 border-t-4 border-teal-500">
+                    <h3 class="text-xl font-bold mb-4 text-teal-800">Transport & Directions</h3>
+                    <div class="space-y-3" id="travel-transport"></div>
+                </div>
+
+                <!-- Accommodation -->
+                <div class="bg-white rounded-xl shadow-md p-6 border-t-4 border-orange-500">
+                    <h3 class="text-xl font-bold mb-4 text-orange-800">Accommodation</h3>
+                    <div class="space-y-3" id="travel-hotel"></div>
+                </div>
+
+                <!-- Issues (NEW) -->
+                <div class="bg-white rounded-xl shadow-md p-6 border-t-4 border-rose-500">
+                    <h3 class="text-xl font-bold mb-4 text-rose-800">Issues & Changes</h3>
+                    <div class="space-y-3" id="travel-issues"></div>
+                </div>
+
+                <!-- Client Service (NEW) -->
+                <div class="bg-white rounded-xl shadow-md p-6 border-t-4 border-indigo-500">
+                    <h3 class="text-xl font-bold mb-4 text-indigo-800">Client Service</h3>
+                    <div class="space-y-3" id="travel-service"></div>
+                </div>
+
+                 <!-- General Qs -->
+                 <div class="bg-white rounded-xl shadow-md p-6 border-t-4 border-purple-500 lg:col-span-2">
+                    <h3 class="text-xl font-bold mb-4 text-purple-800">Useful Questions</h3>
+                    <div class="space-y-3" id="travel-qs"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section: Greetings -->
+        <div id="content-greetings" class="section-content hidden fade-in">
+            <h2 class="text-2xl font-bold text-slate-800 mb-6 flex items-center gap-2">
+                <i data-lucide="smile" class="text-emerald-600"></i> Basic Greetings
+            </h2>
+            <div class="bg-white rounded-xl shadow-md overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-slate-100 text-slate-600 text-sm uppercase tracking-wider">
+                                <th class="p-4">English</th>
+                                <th class="p-4 text-right">Arabic</th>
+                                <th class="p-4">Pronunciation</th>
+                                <th class="p-4 text-center no-print">Audio</th>
+                            </tr>
+                        </thead>
+                        <tbody id="list-greetings" class="divide-y divide-slate-200"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-800 text-slate-400 py-6 mt-auto no-print">
+        <div class="max-w-7xl mx-auto px-4 text-center text-sm">
+            <p>Generated for Arabic Learning • Focus: Numbers, Time, & Travel Industry</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        
+        // --- DATA BUILDING BLOCKS ---
+
+        // 0-9
+        const unitsData = [
+            { en: "0", ar: "٠", text: "sifr", word: "صفر" },
+            { en: "1", ar: "١", text: "wahid", word: "واحد" },
+            { en: "2", ar: "٢", text: "ithnan", word: "إثنان" },
+            { en: "3", ar: "٣", text: "thalatha", word: "ثلاثة" },
+            { en: "4", ar: "٤", text: "arba'a", word: "أربعة" },
+            { en: "5", ar: "٥", text: "khamsa", word: "خمسة" },
+            { en: "6", ar: "٦", text: "sitta", word: "ستة" },
+            { en: "7", ar: "٧", text: "sab'a", word: "سبعة" },
+            { en: "8", ar: "٨", text: "thamaniya", word: "ثمانية" },
+            { en: "9", ar: "٩", text: "tis'a", word: "تسعة" }
+        ];
+
+        // 10-19
+        const teensData = [
+            { en: "10", ar: "١٠", text: "ashara", word: "عشرة" }, 
+            { en: "11", ar: "١١", text: "ahada 'ashar", word: "أحد عشر" },
+            { en: "12", ar: "١٢", text: "ithna 'ashar", word: "إثنا عشر" },
+            { en: "13", ar: "١٣", text: "thalathat 'ashar", word: "ثلاثة عشر" },
+            { en: "14", ar: "١٤", text: "arba'at 'ashar", word: "أربعة عشر" },
+            { en: "15", ar: "١٥", text: "khamsat 'ashar", word: "خمسة عشر" },
+            { en: "16", ar: "١٦", text: "sittat 'ashar", word: "ستة عشر" },
+            { en: "17", ar: "١٧", text: "sab'at 'ashar", word: "سبعة عشر" },
+            { en: "18", ar: "١٨", text: "thamaniyat 'ashar", word: "ثمانية عشر" },
+            { en: "19", ar: "١٩", text: "tis'at 'ashar", word: "تسعة عشر" }
+        ];
+
+        // Tens map
+        const tensDataMap = {
+            2: { text: "ishroon", word: "عشرون" },
+            3: { text: "thalathoon", word: "ثلاثون" },
+            4: { text: "arba'oon", word: "أربعون" },
+            5: { text: "khamsoon", word: "خمسون" },
+            6: { text: "sittoon", word: "ستون" },
+            7: { text: "sab'oon", word: "سبعون" },
+            8: { text: "thamanoon", word: "ثمانون" },
+            9: { text: "tis'oon", word: "تسعون" }
+        };
+
+        // Hundreds Map (Generic logic below handles combos, this is for exact hundreds)
+        const hundredsDataMap = {
+            1: { word: "مائة", text: "mi'a" },
+            2: { word: "مائتان", text: "mi'atain" },
+            3: { word: "ثلاثمائة", text: "thalathmi'a" },
+            4: { word: "أربعمائة", text: "arba'mi'a" },
+            5: { word: "خمسمائة", text: "khamsmi'a" },
+            6: { word: "ستمائة", text: "sitmi'a" },
+            7: { word: "سبعمائة", text: "sab'mi'a" },
+            8: { word: "ثمانمائة", text: "thamanmi'a" },
+            9: { word: "تسعمائة", text: "tis'mi'a" }
+        };
+        
+        // Ordinal Hours for Time
+        const ordinalHours = {
+            1: { word: "الواحدة", text: "Al-Wahida" },
+            2: { word: "الثانية", text: "Ath-Thaniya" },
+            3: { word: "الثالثة", text: "Ath-Thalatha" },
+            4: { word: "الرابعة", text: "Ar-Rabi'a" },
+            5: { word: "الخامسة", text: "Al-Khamsa" },
+            6: { word: "السادسة", text: "As-Sadisa" },
+            7: { word: "السابعة", text: "As-Sabi'a" },
+            8: { word: "الثامنة", text: "Ath-Thamina" },
+            9: { word: "التاسعة", text: "At-Tasi'a" },
+            10: { word: "العاشرة", text: "Al-'Ashira" },
+            11: { word: "الحادية عشرة", text: "Al-Hadiya 'Ashara" },
+            12: { word: "الثانية عشرة", text: "Ath-Thaniya 'Ashara" },
+            0: { word: "الثانية عشرة", text: "Ath-Thaniya 'Ashara" } // 12 AM logic
+        };
+
+        const arabicNumerals = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
+
+        // --- CORE LOGIC: ANY NUMBER CONVERTER ---
+
+        function toArabicNumeral(n) {
+            return n.toString().split('').map(d => arabicNumerals[parseInt(d)]).join('');
+        }
+
+        // Recursive function to generate Arabic words and transliteration
+        function convertNumberToArabic(n) {
+            n = parseInt(n);
+            if (isNaN(n)) return { word: "", text: "" };
+
+            if (n === 0) return unitsData[0];
+            
+            // 1-9
+            if (n < 10) return unitsData[n];
+            
+            // 10-19
+            if (n < 20) return teensData[n - 10];
+            
+            // 20-99
+            if (n < 100) {
+                const ten = Math.floor(n / 10);
+                const unit = n % 10;
+                const tenData = tensDataMap[ten];
+                
+                if (unit === 0) return tenData; // Exact 20, 30...
+                
+                const unitData = unitsData[unit];
+                return {
+                    word: `${unitData.word} و${tenData.word}`,
+                    text: `${unitData.text} wa ${tenData.text}`
+                };
+            }
+
+            // 100-999
+            if (n < 1000) {
+                const hundred = Math.floor(n / 100);
+                const remainder = n % 100;
+                const hData = hundredsDataMap[hundred];
+                
+                if (remainder === 0) return hData;
+                
+                const rData = convertNumberToArabic(remainder);
+                return {
+                    word: `${hData.word} و${rData.word}`,
+                    text: `${hData.text} wa ${rData.text}`
+                };
+            }
+
+            // 1000 - 999,999
+            if (n < 1000000) {
+                const thousand = Math.floor(n / 1000);
+                const remainder = n % 1000;
+                
+                let tWord = "";
+                let tText = "";
+
+                if (thousand === 1) {
+                    tWord = "ألف"; tText = "alf";
+                } else if (thousand === 2) {
+                    tWord = "ألفين"; tText = "alfain";
+                } else if (thousand >= 3 && thousand <= 10) {
+                     // For 3-10000, simplified rule for learners
+                     const unitD = unitsData[thousand];
+                     tWord = `${unitD.word} آلاف`; 
+                     tText = `${unitD.text} alaf`;
+                } else {
+                    const tData = convertNumberToArabic(thousand);
+                    tWord = `${tData.word} ألف`;
+                    tText = `${tData.text} alf`;
+                }
+
+                if (remainder === 0) return { word: tWord, text: tText };
+                
+                const rData = convertNumberToArabic(remainder);
+                return {
+                    word: `${tWord} و${rData.word}`,
+                    text: `${tText} wa ${rData.text}`
+                };
+            }
+            
+            return { word: "رقم كبير", text: "Raqm Kabeer (Big Number)" };
+        }
+
+        // Wrapper for the specific format the UI expects
+        function getNumberData(n) {
+            n = parseInt(n);
+            const data = convertNumberToArabic(n);
+            return {
+                en: n.toString(),
+                ar: toArabicNumeral(n),
+                word: data.word,
+                text: data.text
+            };
+        }
+
+        // --- OTHER DATA ---
+
+        const days = [
+            { en: "Sunday", text: "Al-Ahad", word: "الأحد" },
+            { en: "Monday", text: "Al-Ithnain", word: "الإثنين" },
+            { en: "Tuesday", text: "Al-Thulatha", word: "الثلاثاء" },
+            { en: "Wednesday", text: "Al-Arbi'a", word: "الأربعاء" },
+            { en: "Thursday", text: "Al-Khamees", word: "الخميس" },
+            { en: "Friday", text: "Al-Jumu'a", word: "الجمعة" },
+            { en: "Saturday", text: "Al-Sabt", word: "السبت" },
+        ];
+
+        const timeVocab = [
+            { en: "Day", text: "Yawm", word: "يوم" },
+            { en: "Week", text: "Usbu'", word: "أسبوع" },
+            { en: "Month", text: "Shahr", word: "شهر" },
+            { en: "Year", text: "Sana", word: "سنة" },
+            { en: "Morning", text: "Sabahan", word: "صباحاً" },
+            { en: "Evening", text: "Masa'an", word: "مساءً" },
+            { en: "Night", text: "Layl", word: "ليل" },
+            { en: "Hour/Clock", text: "Sa'a", word: "ساعة" },
+            { en: "Minute", text: "Daqiqa", word: "دقيقة" },
+            { en: "Tomorrow", text: "Ghadan", word: "غداً" },
+            { en: "Yesterday", text: "Ams", word: "أمس" },
+        ];
+
+        const phrases = {
+            booking: [
+                { en: "I want to book a ticket", text: "Ureed hajz tathkara", word: "أريد حجز تذكرة" },
+                { en: "Flight reservation", text: "Hajz tairan", word: "حجز طيران" },
+                { en: "One way", text: "Thahab faqat", word: "ذهاب فقط" },
+                { en: "Round trip", text: "Thahab wa iyab", word: "ذهاب وإياب" },
+                { en: "First class", text: "Daraja ula", word: "درجة أولى" },
+                { en: "Economy class", text: "Daraja siyahiya", word: "درجة سياحية" },
+                { en: "Departure Date", text: "Tareekh al-mughadara", word: "تاريخ المغادرة" },
+                { en: "Return Date", text: "Tareekh al-awda", word: "تاريخ العودة" },
+            ],
+            docs: [
+                { en: "Passport", text: "Jawaz Safar", word: "جواز سفر" },
+                { en: "Visa", text: "Ta'sheera", word: "تأشيرة" },
+                { en: "ID Card", text: "Bitaqa Shakhsiya", word: "بطاقة شخصية" },
+                { en: "Boarding Pass", text: "Bitaqat Su'ood", word: "بطاقة صعود" },
+                { en: "Ticket Number", text: "Raqm at-tathkara", word: "رقم التذكرة" },
+            ],
+            hotel: [
+                { en: "Hotel", text: "Fundoq", word: "فندق" },
+                { en: "Room", text: "Ghurfa", word: "غرفة" },
+                { en: "Single Room", text: "Ghurfa Mufrada", word: "غرفة مفردة" },
+                { en: "Double Room", text: "Ghurfa Muzdawaja", word: "غرفة مزدوجة" },
+                { en: "Reservation number", text: "Raqm al-hajz", word: "رقم الحجز" },
+                { en: "Check-in", text: "Tasjeel du'khool", word: "تسجيل دخول" },
+                { en: "Check-out", text: "Tasjeel khurooj", word: "تسجيل خروج" },
+            ],
+            qs: [
+                { en: "How much is this?", text: "Bikam hatha?", word: "بكم هذا؟" },
+                { en: "What time?", text: "Mata?", word: "متى؟" },
+                { en: "Is it available?", text: "Hal huwa mutah?", word: "هل هو متاح؟" },
+                { en: "Can you help me?", text: "Hal yumkinuk musa'adati?", word: "هل يمكنك مساعدتي؟" },
+                { en: "Where is...?", text: "Aina...?", word: "أين...؟" },
+            ],
+            transport: [
+                { en: "Airport", text: "Matar", word: "مطار" },
+                { en: "Taxi", text: "Taxi / Sayyarat ujra", word: "تاكسي" },
+                { en: "Bus Station", text: "Mahattat al-hafilat", word: "محطة الحافلات" },
+                { en: "Driver", text: "Sa'iq", word: "سائق" },
+                { en: "Car Rental", text: "Ta'jeer sayyarat", word: "تأجير سيارات" },
+            ],
+            issues: [
+                { en: "Flight Cancelled", text: "Rihla mulghat", word: "رحلة ملغاة" },
+                { en: "Flight Delayed", text: "Rihla muta'akhira", word: "رحلة متأخرة" },
+                { en: "Lost Luggage", text: "Haqa'ib mafquda", word: "حقائب مفقودة" },
+                { en: "Change Date", text: "Taghyeer at-tareekh", word: "تغيير التاريخ" },
+                { en: "Refund", text: "Istirja' al-mablagh", word: "استرجاع المبلغ" },
+            ],
+            service: [
+                { en: "Welcome", text: "Ahlan wa sahlan", word: "أهلاً وسهلاً" },
+                { en: "Please sit down", text: "Tafaddal bil juloos", word: "تفضل بالجلوس" },
+                { en: "Would you like coffee?", text: "Hal tureed qahwa?", word: "هل تريد قهوة؟" },
+                { en: "How can I help?", text: "Kaifa yumkinuni musa'adatak?", word: "كيف يمكنني مساعدتك؟" },
+            ]
+        };
+
+        const greetings = [
+            { en: "Hello", text: "Marhaban", word: "مرحباً" },
+            { en: "Peace be upon you", text: "As-salamu alaykum", word: "السلام عليكم" },
+            { en: "And upon you peace (Reply)", text: "Wa alaykumu as-salam", word: "وعليكم السلام" },
+            { en: "Good morning", text: "Sabah al-khair", word: "صباح الخير" },
+            { en: "Good evening", text: "Masa' al-khair", word: "مساء الخير" },
+            { en: "Thank you", text: "Shukran", word: "شكراً" },
+            { en: "You're welcome", text: "Afwan", word: "عفواً" },
+            { en: "Yes", text: "Na'am", word: "نعم" },
+            { en: "No", text: "La", word: "لا" },
+            { en: "Goodbye", text: "Ma'a as-salama", word: "مع السلامة" },
+        ];
+
+        // --- RENDER FUNCTIONS ---
+
+        function renderNumberCard(item, compact = false) {
+            const sizeClass = compact ? 'text-xl' : 'text-3xl';
+            const wordClass = compact ? 'text-lg' : 'text-2xl';
+            
+            return `
+                <div class="bg-white p-4 rounded-lg shadow border border-slate-100 flex flex-col items-center hover:shadow-lg hover:border-emerald-300 transition cursor-pointer group" onclick="speak('${item.word}')">
+                    <span class="${sizeClass} font-bold text-emerald-600 mb-2">${item.en}</span>
+                    <span class="arabic-text ${wordClass} mb-1 text-slate-800 group-hover:text-emerald-700">${item.word}</span>
+                    ${!compact ? `<span class="text-sm text-slate-500 font-medium">${item.text}</span>` : ''}
+                    <span class="text-xs text-emerald-400 mt-2 opacity-50 group-hover:opacity-100 no-print"><i data-lucide="volume-2" class="w-3 h-3"></i></span>
+                </div>
+            `;
+        }
+
+        function renderListRow(item) {
+            return `
+                <div class="flex justify-between items-center p-4 hover:bg-slate-50 transition cursor-pointer" onclick="speak('${item.word}')">
+                    <span class="font-medium text-slate-700">${item.en}</span>
+                    <div class="text-right">
+                        <div class="arabic-text text-xl font-bold text-emerald-800">${item.word}</div>
+                        <div class="text-sm text-slate-500 italic">${item.text}</div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderPhraseRow(item) {
+            return `
+                <div class="flex items-center justify-between p-3 bg-slate-50 rounded hover:bg-emerald-50 transition cursor-pointer group" onclick="speak('${item.word}')">
+                    <div>
+                        <div class="font-medium text-slate-800">${item.en}</div>
+                        <div class="text-xs text-slate-500">${item.text}</div>
+                    </div>
+                    <div class="text-right flex items-center gap-3">
+                        <span class="arabic-text text-lg text-emerald-700 font-bold">${item.word}</span>
+                        <button class="text-emerald-400 opacity-50 group-hover:opacity-100 no-print">
+                            <i data-lucide="volume-2" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderGreetingRow(item) {
+            return `
+                <tr class="hover:bg-emerald-50 transition">
+                    <td class="p-4 font-medium text-slate-800">${item.en}</td>
+                    <td class="p-4 text-right arabic-text text-xl text-emerald-800">${item.word}</td>
+                    <td class="p-4 text-slate-600 italic">${item.text}</td>
+                    <td class="p-4 text-center no-print">
+                        <button onclick="speak('${item.word}')" class="bg-emerald-100 hover:bg-emerald-200 text-emerald-700 p-2 rounded-full transition">
+                            <i data-lucide="play" class="w-4 h-4 fill-current"></i>
+                        </button>
+                    </td>
+                </tr>
+            `;
+        }
+
+        // --- NEW TRANSLATOR FUNCTIONS ---
+
+        function translateInput() {
+            const inputVal = parseInt(document.getElementById('num-input').value);
+            const resultDiv = document.getElementById('translation-result');
+            
+            if (isNaN(inputVal) || inputVal < 0) {
+                alert("Please enter a valid number");
+                return;
+            }
+
+            const data = getNumberData(inputVal);
+            
+            // Render Result
+            resultDiv.classList.remove('hidden');
+            document.getElementById('res-en').innerText = data.en;
+            document.getElementById('res-ar-num').innerText = data.ar;
+            document.getElementById('res-ar-word').innerText = data.word;
+            document.getElementById('res-text').innerText = data.text;
+            
+            const btn = document.getElementById('res-speak-btn');
+            btn.onclick = () => speak(data.word);
+        }
+
+        function translateTime() {
+            const inputVal = document.getElementById('time-input').value;
+            const resultDiv = document.getElementById('time-result');
+
+            if (!inputVal) {
+                alert("Please select a time");
+                return;
+            }
+
+            // Parse HH:MM
+            const [hStr, mStr] = inputVal.split(':');
+            let h = parseInt(hStr);
+            const m = parseInt(mStr);
+
+            // Determine AM/PM for English display
+            const ampm = h >= 12 ? 'PM' : 'AM';
+            let displayH = h % 12;
+            displayH = displayH ? displayH : 12; // hour '0' should be '12'
+            
+            // Arabic Logic
+            // 1. Hour Word (Ordinal)
+            let hourKey = h > 12 ? h - 12 : h;
+            if (hourKey === 0) hourKey = 12;
+            
+            const hourData = ordinalHours[hourKey] || { word: "", text: "" };
+            
+            let arWord = `الساعة ${hourData.word}`;
+            let arText = `As-Sa'a ${hourData.text}`;
+
+            // 2. Minute Word (Cardinal)
+            if (m === 0) {
+                arWord += " تماماً";
+                arText += " Tamaman";
+            } else {
+                const minData = convertNumberToArabic(m);
+                arWord += ` و${minData.word} دقيقة`;
+                arText += ` wa ${minData.text} daqiqa`;
+            }
+
+            // Render Result
+            resultDiv.classList.remove('hidden');
+            document.getElementById('res-time-en').innerText = `${displayH}:${mStr} ${ampm}`;
+            document.getElementById('res-time-ar').innerText = arWord;
+            document.getElementById('res-time-text').innerText = arText;
+
+            const btn = document.getElementById('res-time-speak-btn');
+            btn.onclick = () => speak(arWord);
+        }
+        
+        // Listen for Enter key
+        document.getElementById('num-input').addEventListener("keypress", function(event) {
+            if (event.key === "Enter") {
+                translateInput();
+            }
+        });
+
+        // --- FULL LIST TOGGLE ---
+
+        function toggleFullList() {
+            const container = document.getElementById('full-list-container');
+            const quickRef = document.getElementById('quick-ref-numbers');
+            
+            if (container.classList.contains('hidden')) {
+                // Show Full List
+                container.classList.remove('hidden');
+                quickRef.classList.add('hidden');
+                generateFullList();
+            } else {
+                // Hide Full List
+                container.classList.add('hidden');
+                quickRef.classList.remove('hidden');
+            }
+        }
+
+        function generateFullList() {
+            const grid = document.getElementById('grid-all-100');
+            // Check if already populated to avoid lag
+            if (grid.children.length > 5) return; 
+
+            let html = '';
+            for (let i = 1; i <= 100; i++) {
+                const data = getNumberData(i);
+                // Changed 'true' to 'false' so it shows the phonetic text (compact = false)
+                html += renderNumberCard(data, false); 
+            }
+            grid.innerHTML = html;
+            lucide.createIcons();
+        }
+
+
+        // --- INITIALIZATION ---
+
+        function init() {
+            // Numbers (Quick Ref)
+            document.getElementById('grid-1-10').innerHTML = unitsData.slice(1).map(item => renderNumberCard(item)).join('');
+            
+            // Tens Quick Ref
+            const tensArr = [];
+            for (let i = 10; i <= 100; i += 10) {
+                tensArr.push(getNumberData(i));
+            }
+            document.getElementById('grid-tens').innerHTML = tensArr.map(item => renderNumberCard(item)).join('');
+
+            // Days & Time
+            document.getElementById('list-days').innerHTML = days.map(renderListRow).join('');
+            document.getElementById('list-time').innerHTML = timeVocab.map(renderListRow).join('');
+
+            // Travel
+            document.getElementById('travel-booking').innerHTML = phrases.booking.map(renderPhraseRow).join('');
+            document.getElementById('travel-docs').innerHTML = phrases.docs.map(renderPhraseRow).join('');
+            document.getElementById('travel-hotel').innerHTML = phrases.hotel.map(renderPhraseRow).join('');
+            document.getElementById('travel-qs').innerHTML = phrases.qs.map(renderPhraseRow).join('');
+            
+            // New Travel Sections
+            document.getElementById('travel-transport').innerHTML = phrases.transport.map(renderPhraseRow).join('');
+            document.getElementById('travel-issues').innerHTML = phrases.issues.map(renderPhraseRow).join('');
+            document.getElementById('travel-service').innerHTML = phrases.service.map(renderPhraseRow).join('');
+
+            // Greetings
+            document.getElementById('list-greetings').innerHTML = greetings.map(renderGreetingRow).join('');
+
+            // Re-run icons for dynamically added content, with safety check
+            if (typeof lucide !== 'undefined') {
+                lucide.createIcons();
+            }
+        }
+
+        // --- UTILITIES ---
+
+        function switchTab(tabName) {
+            document.querySelectorAll('.section-content').forEach(el => el.classList.add('hidden'));
+            document.getElementById(`content-${tabName}`).classList.remove('hidden');
+            document.querySelectorAll('nav button').forEach(btn => {
+                btn.classList.remove('border-white');
+                btn.classList.add('border-transparent');
+            });
+            document.getElementById(`tab-${tabName}`).classList.remove('border-transparent');
+            document.getElementById(`tab-${tabName}`).classList.add('border-white');
+        }
+
+        function speak(text) {
+            if ('speechSynthesis' in window) {
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'ar-SA';
+                utterance.rate = 0.9;
+                window.speechSynthesis.speak(utterance);
+            } else {
+                alert("Sorry, your browser doesn't support Text-to-Speech.");
+            }
+        }
+
+        // Safe Start
+        window.addEventListener('load', function() {
+            init();
+            if (typeof lucide !== 'undefined') {
+                lucide.createIcons();
+            }
+        });
+
+    </script>
+</body>
+</html>
